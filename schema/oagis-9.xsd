@@ -8,15 +8,16 @@
            elementFormDefault="qualified">
 
   <xs:element name="GivenName" type="xs:string"/>
+  <xs:element name="Name" type="xs:string"/>
   <xs:element name="URI" type="xs:string">
-    <xs:annotation><xs:documentation>E-mail address for ChannelCode Email; absolute URL for Web and Social Media.</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>E-mail address for ChannelCode Email; absolute URL for Web and Social Media; account for InstantMessage.</xs:documentation></xs:annotation>
   </xs:element>
   <xs:element name="DialNumber" type="xs:string"/>
   <xs:element name="AddressLine" type="xs:string"/>
   <xs:element name="CityName" type="xs:string"/>
   <xs:element name="PostalCode" type="xs:string"/>
   <xs:element name="Description" type="xs:string">
-    <xs:annotation><xs:documentation>Main activities of a position. HTML stored escaped inside the text node.</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>Main activities of a position, or text of a certification. HTML stored escaped inside the text node.</xs:documentation></xs:annotation>
   </xs:element>
   <xs:element name="EmbeddedData" type="xs:string">
     <xs:annotation><xs:documentation>Base64 of a data: URI (itself base64), used for the profile picture.</xs:documentation></xs:annotation>

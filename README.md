@@ -109,8 +109,8 @@ check it against the importer, following the rules above.
   <hr:DocumentID schemeID="x" schemeName="DocumentIdentifier" schemeAgencyName="EUROPASS" schemeVersionID="4.0"/>
   <CandidateSupplier>...</CandidateSupplier>
   <CandidatePerson>
-    <PersonName><oa:GivenName>Giulia</oa:GivenName><hr:FamilyName>Rossi</hr:FamilyName></PersonName>
-    <Communication><ChannelCode>Email</ChannelCode><oa:URI>giulia@example.com</oa:URI></Communication>
+    <PersonName><oa:GivenName>Anna</oa:GivenName><hr:FamilyName>Esempio</hr:FamilyName></PersonName>
+    <Communication><ChannelCode>Email</ChannelCode><oa:URI>anna@example.com</oa:URI></Communication>
   </CandidatePerson>
   <CandidateProfile languageCode="en">
     <hr:ExecutiveSummary>&lt;p&gt;About me.&lt;/p&gt;</hr:ExecutiveSummary>

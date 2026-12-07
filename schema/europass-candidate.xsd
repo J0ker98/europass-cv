@@ -65,6 +65,7 @@
       <xs:enumeration value="Telephone"/>
       <xs:enumeration value="Web"/>
       <xs:enumeration value="Social Media"/>
+      <xs:enumeration value="InstantMessage"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -91,7 +92,7 @@
       <xs:element ref="oa:PostalCode"/>
     </xs:choice>
     <xs:attribute name="type" type="xs:string">
-      <xs:annotation><xs:documentation>"home" on the person's address.</xs:documentation></xs:annotation>
+      <xs:annotation><xs:documentation>On the person's addresses, the same value as UseCode: home, work, other.</xs:documentation></xs:annotation>
     </xs:attribute>
   </xs:complexType>
 
@@ -101,14 +102,17 @@
       - Email:        ChannelCode Email, oa:URI
       - Web:          ChannelCode Web, oa:URI (any absolute URL)
       - Social Media: ChannelCode Social Media, UseCode (facebook, twitter, instagram, linkedin, youtube, pinterest, tumblr), oa:URI
+      - Messenger:    ChannelCode InstantMessage, UseCode (skype...), oa:URI
       - Telephone:    ChannelCode Telephone, UseCode (home, work, mobile, other), CountryDialing, oa:DialNumber, CountryCode.
                       CountryDialing is mandatory: without it the importer rejects the whole file.
-      - Address:      UseCode home, Address type="home"
+      - Address:      UseCode home, work or other; Address type with the same value
+      With UseCode "other", OtherTitle holds the person's own label for a telephone or an address.
       Inside OrganizationContact only Address (city, country) and Web/Email channels are used.
     </xs:documentation></xs:annotation>
     <xs:choice minOccurs="0" maxOccurs="unbounded">
       <xs:element name="ChannelCode" type="ChannelCodeType"/>
       <xs:element name="UseCode" type="xs:string"/>
+      <xs:element name="OtherTitle" type="xs:string"/>
       <xs:element ref="oa:URI"/>
       <xs:element name="CountryDialing" type="xs:string"/>
       <xs:element ref="oa:DialNumber"/>
@@ -126,13 +130,6 @@
   <xs:complexType name="DateType">
     <xs:sequence>
       <xs:element ref="hr:FormattedDateTime"/>
-    </xs:sequence>
-  </xs:complexType>
-
-  <xs:complexType name="EmptyOrUnknownType">
-    <xs:annotation><xs:documentation>Section containers the editor writes but that have only been observed empty. Content, if any, is not constrained.</xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
   </xs:complexType>
 
@@ -194,23 +191,25 @@
       <xs:element name="EmploymentHistory" type="EmploymentHistoryType"/>
       <xs:element name="EducationHistory" type="EducationHistoryType"/>
       <xs:element ref="eures:Licenses"/>
-      <xs:element name="Certifications" type="EmptyOrUnknownType"/>
+      <xs:element name="Certifications" type="CertificationsType"/>
       <xs:element name="PublicationHistory" type="PublicationHistoryType"/>
       <xs:element name="PersonQualifications" type="PersonQualificationsType"/>
-      <xs:element name="EmploymentReferences" type="EmptyOrUnknownType"/>
+      <xs:element name="EmploymentReferences" type="EmploymentReferencesType"/>
       <xs:element ref="eures:Attachment"/>
-      <xs:element name="CreativeWorks" type="EmptyOrUnknownType"/>
-      <xs:element name="Projects" type="EmptyOrUnknownType"/>
-      <xs:element name="SocialAndPoliticalActivities" type="EmptyOrUnknownType"/>
+      <xs:element name="CreativeWorks" type="CreativeWorksType"/>
+      <xs:element name="Projects" type="ProjectsType"/>
+      <xs:element name="SocialAndPoliticalActivities" type="SocialAndPoliticalActivitiesType"/>
       <xs:element name="Skills" type="SkillsType"/>
-      <xs:element name="NetworksAndMemberships" type="EmptyOrUnknownType"/>
-      <xs:element name="ConferencesAndSeminars" type="EmptyOrUnknownType"/>
-      <xs:element name="VoluntaryWorks" type="EmptyOrUnknownType"/>
-      <xs:element name="CourseCertifications" type="EmptyOrUnknownType"/>
+      <xs:element name="NetworksAndMemberships" type="NetworksAndMembershipsType"/>
+      <xs:element name="ConferencesAndSeminars" type="ConferencesAndSeminarsType"/>
+      <xs:element name="VoluntaryWorks" type="VoluntaryWorksType"/>
+      <xs:element name="CourseCertifications" type="CourseCertificationsType"/>
       <xs:element name="Others" type="OthersType"/>
-      <!-- Legacy containers written by older editor versions; today's importer ignores their content. -->
+      <xs:element name="HobbiesAndInterests" type="HobbiesAndInterestsType"/>
+      <!-- Legacy containers written by older editor versions; the importer still reads them (see docs/format.md). -->
       <xs:element name="CommunicationAndInterpersonalSkills" type="LegacySkillListType"/>
       <xs:element name="OrganisationalSkills" type="LegacySkillListType"/>
+      <xs:element name="ManagementAndLeadershipSkills" type="LegacySkillListType"/>
       <xs:element name="DigitalSkills" type="LegacyDigitalSkillsType"/>
     </xs:choice>
     <xs:attribute name="languageCode" type="xs:string" use="required">
@@ -355,6 +354,169 @@
     </xs:sequence>
   </xs:complexType>
 
+  <!-- Certifications, projects, conferences and seminars -->
+
+  <xs:complexType name="PeriodType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="StartDate" type="DateType"/>
+      <xs:element name="EndDate" type="DateType"/>
+      <xs:element name="Ongoing" type="xs:boolean"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="CertificationsType">
+    <xs:sequence>
+      <xs:element name="Certification" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="hr:CertificationName"/>
+            <xs:element ref="eures:FirstIssuedDate"/>
+            <xs:element ref="eures:IssuingAuthority"/>
+            <xs:element ref="oa:Description"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ProjectsType">
+    <xs:sequence>
+      <xs:element name="Project" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Description" type="xs:string"/>
+            <xs:element name="Date" type="PeriodType"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ConferencesAndSeminarsType">
+    <xs:sequence>
+      <xs:element name="ConferenceAndSeminar" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Date" type="PeriodType"/>
+            <xs:element name="Location" type="xs:string"/>
+            <xs:element name="Description" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Volunteering, memberships, social and political activities, creative works, hobbies, course certifications, recommendations -->
+
+  <xs:complexType name="ActivityEntryType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="Activity">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Date" type="PeriodType"/>
+            <xs:element name="Description" type="xs:string"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Location" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="NetworksAndMembershipsType">
+    <xs:sequence>
+      <xs:element name="NetworkAndMembership" type="ActivityEntryType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SocialAndPoliticalActivitiesType">
+    <xs:sequence>
+      <xs:element name="SocialAndPoliticalActivity" type="ActivityEntryType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="VoluntaryWorksType">
+    <xs:sequence>
+      <xs:element name="VoluntaryWork" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Date" type="PeriodType"/>
+            <xs:element name="Location" type="xs:string"/>
+            <xs:element name="Description" type="xs:string"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CreativeWorksType">
+    <xs:sequence>
+      <xs:element name="CreativeWork" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Date" type="PeriodType"/>
+            <xs:element name="Description" type="xs:string"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="HobbiesAndInterestsType">
+    <xs:sequence>
+      <xs:element name="HobbyOrInterest" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="Description" type="xs:string"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CourseCertificationsType">
+    <xs:sequence>
+      <xs:element name="CourseCertification" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="Title" type="TitleType"/>
+            <xs:element name="IssuingOrganisation" type="xs:string"/>
+            <xs:element ref="eures:FirstIssuedDate"/>
+            <xs:element name="ModeOfLearning" type="xs:string"/>
+            <xs:element ref="oa:Description"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EmploymentReferencesType">
+    <xs:sequence>
+      <xs:element name="Referee" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="eures:PersonName"/>
+            <xs:element name="Communication" type="CommunicationType"/>
+            <xs:element ref="hr:Comment"/>
+            <xs:element name="Role" type="xs:string"/>
+            <xs:element name="Link" type="xs:string"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
   <!-- Languages and skills -->
 
   <xs:complexType name="PersonCompetencyType">
@@ -471,6 +633,7 @@
                 Titles: work-experience, education-training, language, profile-skills, driving-licence, publication, membership,
                 social-or-political-activity, conference-seminar, recommendation, projects, skills-assessment, honour-award,
                 hobbies-interests, creative-works, volunteering, certifications, custom-section.
+                Legacy names: digital-skills, communication-interpersonal-skills, management-leadership-skills.
               </xs:documentation></xs:annotation>
               <xs:complexType>
                 <xs:sequence>

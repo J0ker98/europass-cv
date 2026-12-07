@@ -57,7 +57,7 @@ relative paths below the current directory.
 - A `Telephone` communication needs `CountryDialing`, `oa:DialNumber` and
   `CountryCode`; without the dialing code the whole file is rejected.
 - Dates are `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; an impossible day rejects the
-  whole file.
+  whole file. `hr:BirthDate` may also be empty.
 - `Social Media` `UseCode` is one of facebook, twitter, instagram, linkedin,
   youtube, pinterest, tumblr. Other links use `ChannelCode Web`.
 - Custom sections: one `Others` per entry, all with the same `Title`; the
@@ -74,7 +74,7 @@ relative paths below the current directory.
 | Content | Element |
 | --- | --- |
 | Name | `CandidatePerson/PersonName` (`oa:GivenName`, `hr:FamilyName`) |
-| E-mail, phone, links, address | `CandidatePerson/Communication` (see `docs/format.md`) |
+| E-mail, phone, links, instant messengers, address | `CandidatePerson/Communication` (see `docs/format.md`) |
 | Nationality, birth date, sex, mother tongue | `NationalityCode`, `hr:BirthDate`, `GenderCode`, `PrimaryLanguageCode` |
 | About me | `CandidateProfile/hr:ExecutiveSummary` |
 | Work experience | `EmploymentHistory/EmployerHistory/PositionHistory` |
@@ -82,15 +82,28 @@ relative paths below the current directory.
 | Education | `EducationHistory/EducationOrganizationAttendance` (`EducationLevelCode` = EQF, sibling of `EducationDegree`) |
 | Languages | `PersonQualifications/PersonCompetency` with `eures:CompetencyDimension` per CEFR skill |
 | Digital skills | `Skills/PersonCompetency` (`hr:TaxonomyID` Digital_Skill) |
+| Honours and awards | `Certifications/Certification` |
+| Projects | `Projects/Project` |
+| Conferences and seminars | `ConferencesAndSeminars/ConferenceAndSeminar` |
+| Volunteering | `VoluntaryWorks/VoluntaryWork` |
+| Networks and memberships | `NetworksAndMemberships/NetworkAndMembership` |
+| Social and political activities | `SocialAndPoliticalActivities/SocialAndPoliticalActivity` |
+| Creative works | `CreativeWorks/CreativeWork` |
+| Hobbies and interests | `HobbiesAndInterests/HobbyOrInterest` |
+| Course certificates | `CourseCertifications/CourseCertification` |
+| Recommendations | `EmploymentReferences/Referee` |
 | Driving licence | `eures:Licenses/eures:License/hr:LicenseTypeCode` |
 | Publications | `PublicationHistory/Publication` |
-| Anything else (soft skills, certifications, hobbies...) | `Others` custom sections |
+| Anything else (soft skills...) | `Others` custom sections |
 | Profile picture | `eures:Attachment` (base64 data URI, base64 encoded again) |
-| Closing statement, place and date | `RenderingInformation/ClosingStatement` (after `Design`) |
+| Closing statement, place and date | `RenderingInformation/ClosingStatement` (after `Design`). The editor does not load it on import: the person types it in the editor |
 
 Not importable: a personal headline or motto (put it as the first bold line
-of the summary), instant messengers, legal documents, a separate
-certifications section.
+of the summary), legal documents. `build-cv.mjs` has no input for honours,
+projects, conferences, volunteering, memberships, social activities, creative
+works, hobbies, course certificates or recommendations: add them to the XML it
+produces (shapes in `docs/format.md`) and list their section names
+(`docs/codifications.md`) in `SectionsOrder`.
 
 ## Files
 

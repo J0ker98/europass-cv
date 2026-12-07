@@ -84,7 +84,8 @@ function phone(p, i) {
   if (!p) return null;
   if (typeof p === "object") {
     if (!p.dialing || !p.number) throw new Error(`person.phones[${i}]: needs dialing and number`);
-    return { dialing: String(p.dialing).replace(/^\+/, ""), number: String(p.number).replace(/\D/g, ""), country: p.country ?? "", type: p.type ?? "mobile" };
+    if (p.label && p.type && p.type !== "other") warn(`person.phones[${i}]: label needs type "other", "${p.type}" replaced`);
+    return { dialing: String(p.dialing).replace(/^\+/, ""), number: String(p.number).replace(/\D/g, ""), country: p.country ?? "", type: p.label ? "other" : p.type ?? "mobile", label: p.label };
   }
   const digits = String(p).replace(/[^\d+]/g, "");
   const intl = digits.match(/^(?:\+|00)(\d+)$/);
@@ -112,7 +113,7 @@ function person(cv) {
     emails.map((e) => el("Communication", el("ChannelCode", "Email"), el("oa:URI", e))),
     socials.map((s) => el("Communication", el("ChannelCode", "Social Media"), el("UseCode", s.type), el("oa:URI", s.url))),
     (p.websites ?? []).map((u) => el("Communication", el("ChannelCode", "Web"), el("oa:URI", u))),
-    phones.map((ph) => el("Communication", el("ChannelCode", "Telephone"), el("UseCode", ph.type), el("CountryDialing", ph.dialing), el("oa:DialNumber", ph.number), ph.country && el("CountryCode", ph.country))),
+    phones.map((ph) => el("Communication", el("ChannelCode", "Telephone"), el("UseCode", ph.type), ph.label && el("OtherTitle", ph.label), el("CountryDialing", ph.dialing), el("oa:DialNumber", ph.number), ph.country && el("CountryCode", ph.country))),
     a && el("Communication", el("UseCode", "home"), el("Address", { type: "home" }, a.line && el("oa:AddressLine", a.line), a.city && el("oa:CityName", a.city), a.country && el("CountryCode", a.country), a.postalCode && el("oa:PostalCode", a.postalCode))),
     p.nationality && el("NationalityCode", p.nationality),
     date(p.birthDate, "person.birthDate") && el("hr:BirthDate", date(p.birthDate, "person.birthDate")),

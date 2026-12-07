@@ -11,9 +11,9 @@ empirically, in four ways.
 ## 1. The editor's own exports
 
 Every PDF the editor produces embeds the complete CV as an attachment named
-`attachment.xml` (MIME type `text/xml`, produced with pdf-lib; the file
+`attachment.xml` (produced with pdf-lib; the file
 specification carries `/Desc`, `/UF` and an `/AF` array on the catalog). From
-two real exports (July 2026) only the *structure* was extracted: element names,
+real exports only the *structure* was extracted: element names,
 attributes, code values and the shape of dates. No personal values were retained.
 
 ## 2. The editor's importer

@@ -22,6 +22,25 @@
   <xs:element name="StartDate" type="eures:DateType"/>
   <xs:element name="EndDate" type="eures:DateType"/>
 
+  <xs:element name="FirstIssuedDate" type="eures:DateType"/>
+
+  <xs:element name="PersonName">
+    <xs:annotation><xs:documentation>Name of a referee, all of it in oa:GivenName.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="oa:GivenName"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="IssuingAuthority">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="oa:Name"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
   <xs:element name="EmploymentPeriod">
     <xs:annotation><xs:documentation>Dates of a position. Omit EndDate for a current position and set hr:CurrentIndicator to true.</xs:documentation></xs:annotation>
     <xs:complexType>

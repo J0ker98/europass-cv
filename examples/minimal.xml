@@ -12,24 +12,24 @@
     <hr:PartyName>Owner</hr:PartyName>
     <PersonContact>
       <PersonName>
-        <oa:GivenName>Giulia</oa:GivenName>
-        <hr:FamilyName>Rossi</hr:FamilyName>
+        <oa:GivenName>Anna</oa:GivenName>
+        <hr:FamilyName>Esempio</hr:FamilyName>
       </PersonName>
       <Communication>
         <ChannelCode>Email</ChannelCode>
-        <oa:URI>giulia.rossi.test@example.com</oa:URI>
+        <oa:URI>anna.esempio.test@example.com</oa:URI>
       </Communication>
     </PersonContact>
     <hr:PrecedenceCode>1</hr:PrecedenceCode>
   </CandidateSupplier>
   <CandidatePerson>
     <PersonName>
-      <oa:GivenName>Giulia</oa:GivenName>
-      <hr:FamilyName>Rossi</hr:FamilyName>
+      <oa:GivenName>Anna</oa:GivenName>
+      <hr:FamilyName>Esempio</hr:FamilyName>
     </PersonName>
     <Communication>
       <ChannelCode>Email</ChannelCode>
-      <oa:URI>giulia.rossi.test@example.com</oa:URI>
+      <oa:URI>anna.esempio.test@example.com</oa:URI>
     </Communication>
     <PrimaryLanguageCode name="NORMAL">ita</PrimaryLanguageCode>
   </CandidatePerson>
@@ -38,11 +38,11 @@
     <hr:ExecutiveSummary>&lt;p&gt;Accounting clerk with nine years of experience in manufacturing.&lt;/p&gt;</hr:ExecutiveSummary>
     <EmploymentHistory>
       <EmployerHistory>
-        <hr:OrganizationName>Meccanica Padana Srl</hr:OrganizationName>
+        <hr:OrganizationName>Meccanica Fittizia Srl</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Bologna</oa:CityName>
+              <oa:CityName>Cittaprova</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>
@@ -56,18 +56,18 @@
             <hr:CurrentIndicator>true</hr:CurrentIndicator>
           </eures:EmploymentPeriod>
           <oa:Description>&lt;ul&gt;&lt;li&gt;Bookkeeping and bank reconciliations.&lt;/li&gt;&lt;/ul&gt;</oa:Description>
-          <City>Bologna</City>
+          <City>Cittaprova</City>
           <Country>it</Country>
         </PositionHistory>
       </EmployerHistory>
     </EmploymentHistory>
     <EducationHistory>
       <EducationOrganizationAttendance>
-        <hr:OrganizationName>Università di Bologna</hr:OrganizationName>
+        <hr:OrganizationName>Università di Cittaprova</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Bologna</oa:CityName>
+              <oa:CityName>Cittaprova</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>

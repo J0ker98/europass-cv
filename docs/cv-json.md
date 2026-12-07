@@ -11,24 +11,25 @@ optional except `person.givenName` and `person.familyName`. See
   "language": "en",                    // CandidateProfile/@languageCode: two letters
   "id": "my-cv-001",                    // hr:ID value (optional)
   "person": {
-    "givenName": "Giulia",
-    "familyName": "Rossi",
-    "email": "giulia@example.com",      // or "emails": [...]
+    "givenName": "Anna",
+    "familyName": "Esempio",
+    "email": "anna@example.com",      // or "emails": [...]
     "phones": ["+39 333 0000000"],      // E.164 string, or {"dialing":"39","number":"3330000000","country":"it","type":"mobile"}
-    "address": { "line": "Via di Prova 1", "city": "Bologna", "postalCode": "40100", "country": "it" },
+                                        // add "label":"Office extension" for your own name: the type becomes "other"
+    "address": { "line": "Via di Prova 1", "city": "Cittaprova", "postalCode": "00000", "country": "it" },
     "nationality": "it",                // ISO 3166-1 alpha-2, lower case
-    "birthDate": "1990-05-12",          // YYYY, YYYY-MM or YYYY-MM-DD
+    "birthDate": "1990-05-12",          // YYYY, YYYY-MM or YYYY-MM-DD; may be empty or omitted
     "gender": "female",                 // male | female | other | do_not_indicate
-    "socialMedia": [{ "type": "linkedin", "url": "https://www.linkedin.com/in/giulia-rossi-test" }],
-    "websites": ["https://github.com/giulia-test"],
+    "socialMedia": [{ "type": "linkedin", "url": "https://www.linkedin.com/in/anna-esempio-test" }],
+    "websites": ["https://example.org/anna-test"],
     "motherTongues": ["ita"]            // ISO 639-2 codes, or a label for FREE_TEXT
   },
   "summary": "About me. Plain text (paragraphs become <p>) or HTML.",
   "workExperience": [
     {
       "title": "Accounting clerk",
-      "employer": "Meccanica Padana Srl",
-      "city": "Bologna", "country": "it",
+      "employer": "Meccanica Fittizia Srl",
+      "city": "Cittaprova", "country": "it",
       "sector": "C",                    // NACE section letter, optional
       "department": "Administration",   // department within the employer, optional
       "start": "2019-09", "end": null, "current": true,
@@ -39,15 +40,15 @@ optional except `person.givenName` and `person.familyName`. See
   "education": [
     {
       "qualification": "Bachelor in Business Administration",
-      "institution": "Università di Bologna",
-      "city": "Bologna", "country": "it",
+      "institution": "Università di Cittaprova",
+      "city": "Cittaprova", "country": "it",
       "start": "2010", "end": "2014", "ongoing": false,
       "eqf": 6,                         // 1..8
       "grade": "105/110", "thesis": "Management control in SMEs",
       "description": "Main subjects...",
       "fieldOfStudy": "0411",           // ISCED-F code, optional
       "credits": 180, "creditType": "ECTS",
-      "link": "https://www.unibo.it"
+      "link": "https://example.org/university"
     }
   ],
   "languages": [
@@ -63,7 +64,7 @@ optional except `person.givenName` and `person.familyName`. See
   ],
   "sectionsOrder": ["work-experience", "education-training"],   // optional; derived from content when omitted
   "template": { "name": "Template1", "color": "Default", "fontSize": "Medium", "logo": "FirstPage", "pageNumbers": true },
-  "closingStatement": {                 // optional, each field optional
+  "closingStatement": {                 // optional, each field optional; the editor does not load it on import
     "statement": "I authorise the processing of my personal data.",   // plain text
     "place": "Comune",
     "date": "2026-09-15"                // YYYY, YYYY-MM or YYYY-MM-DD

@@ -5,8 +5,8 @@
  *
  *   node tools/extract-xml.mjs europass-cv.pdf > cv.xml
  *
- * No dependencies: it scans the PDF for /EmbeddedFile streams and inflates them (the editor uses a
- * single FlateDecode filter). If the PDF uses object streams or another filter this prints an error;
+ * No dependencies: it scans the PDF for /EmbeddedFile streams, stored either uncompressed or with a
+ * single FlateDecode filter. If the PDF uses another filter this prints an error;
  * fall back to `pdfdetach -saveall` (poppler) or pypdf's `reader.attachments`.
  */
 import { readFileSync } from "node:fs";
@@ -24,7 +24,8 @@ const found = [];
 const re = /\/Type\s*\/EmbeddedFile[^]*?stream\r?\n/g;
 let m;
 while ((m = re.exec(latin))) {
-  const dict = latin.slice(Math.max(0, m.index - 400), m.index + m[0].length);
+  // Only this object's dictionary: a neighbouring object's /Filter must not count.
+  const dict = latin.slice(Math.max(0, latin.lastIndexOf(" obj", m.index)), m.index + m[0].length);
   const start = m.index + m[0].length;
   const end = latin.indexOf("endstream", start);
   if (end < 0) continue;

@@ -17,6 +17,17 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="OptionalDateType">
+    <xs:annotation><xs:documentation>A FormattedDateType, or empty when there is no date.</xs:documentation></xs:annotation>
+    <xs:union memberTypes="hr:FormattedDateType">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:length value="0"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
   <xs:complexType name="IdentifierType">
     <xs:annotation><xs:documentation>Scheme-qualified identifier. The editor writes schemeAgencyName="EUROPASS"; the value may be empty.</xs:documentation></xs:annotation>
     <xs:simpleContent>
@@ -36,7 +47,7 @@
   <xs:element name="PartyName" type="xs:string"/>
   <xs:element name="PrecedenceCode" type="xs:string"/>
   <xs:element name="FamilyName" type="xs:string"/>
-  <xs:element name="BirthDate" type="hr:FormattedDateType"/>
+  <xs:element name="BirthDate" type="hr:OptionalDateType"/>
   <xs:element name="ExecutiveSummary" type="xs:string">
     <xs:annotation><xs:documentation>The "about me" text. HTML (p, strong, ul, li, br) stored escaped inside the text node.</xs:documentation></xs:annotation>
   </xs:element>
@@ -57,6 +68,10 @@
     <xs:annotation><xs:documentation>CEF-Understanding-Listening, CEF-Understanding-Reading, CEF-Speaking-Interaction, CEF-Speaking-Production, CEF-Writing-Production.</xs:documentation></xs:annotation>
   </xs:element>
   <xs:element name="CompetencyName" type="xs:string"/>
+  <xs:element name="CertificationName" type="xs:string"/>
+  <xs:element name="Comment" type="xs:string">
+    <xs:annotation><xs:documentation>Text of a recommendation. HTML stored escaped inside the text node.</xs:documentation></xs:annotation>
+  </xs:element>
   <xs:element name="LicenseTypeCode" type="xs:string">
     <xs:annotation><xs:documentation>Driving licence category: AM, A1, A2, A, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE. Other text imports but the editor expects a category.</xs:documentation></xs:annotation>
   </xs:element>

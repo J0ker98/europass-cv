@@ -31,6 +31,11 @@ From the editor's code, not from the codification API.
 | `certifications` | Certifications |
 | `custom-section` | Custom sections (added automatically for each `Others`) |
 
+Legacy names: `digital-skills`, `communication-interpersonal-skills`,
+`management-leadership-skills`. The editor exports `digital-skills` as
+`profile-skills`, and the other two as custom sections. Do not write them in new
+documents.
+
 ## `socialMediaTypes` (Communication/UseCode with ChannelCode "Social Media")
 
 `facebook`, `twitter`, `instagram`, `linkedin`, `youtube`, `pinterest`, `tumblr`, `other`
@@ -78,7 +83,7 @@ Dimension codes (`hr:CompetencyDimensionTypeCode`): `CEF-Understanding-Listening
 
 ## `instantMessengerTypes`
 
-`skype`, `whatsapp`, `wechat`, `line`, `viber`, `other` (no XML element observed yet)
+`skype`, `whatsapp`, `wechat`, `line`, `viber`, `other` (Communication/UseCode with ChannelCode "InstantMessage")
 
 ## `legalDocumentTypes`
 
@@ -91,6 +96,7 @@ code with flags (`eu`, `europe`, `europass`).
 
 ## Languages (CompetencyID and PrimaryLanguageCode with scheme NORMAL)
 
-ISO 639-2 three-letter codes (`ita`, `eng`, `fra`, `deu`, `spa`...). A language
-not in the editor's list can be written with `schemeName="FREE_TEXT"` (or
+ISO 639-2 three-letter codes (`ita`, `eng`, `fre`, `ger`...). French is
+`fre`: the editor shows `fra` as an untranslated label. A language not in the
+editor's list can be written with `schemeName="FREE_TEXT"` (or
 `name="FREE_TEXT"` for the mother tongue) and the label as value.

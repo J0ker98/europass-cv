@@ -6,33 +6,33 @@
     <hr:PartyName>Owner</hr:PartyName>
     <PersonContact>
       <PersonName>
-        <oa:GivenName>Giulia</oa:GivenName>
-        <hr:FamilyName>Rossi</hr:FamilyName>
+        <oa:GivenName>Anna</oa:GivenName>
+        <hr:FamilyName>Esempio</hr:FamilyName>
       </PersonName>
       <Communication>
         <ChannelCode>Email</ChannelCode>
-        <oa:URI>giulia.rossi.test@example.com</oa:URI>
+        <oa:URI>anna.esempio.test@example.com</oa:URI>
       </Communication>
     </PersonContact>
     <hr:PrecedenceCode>1</hr:PrecedenceCode>
   </CandidateSupplier>
   <CandidatePerson>
     <PersonName>
-      <oa:GivenName>Giulia</oa:GivenName>
-      <hr:FamilyName>Rossi</hr:FamilyName>
+      <oa:GivenName>Anna</oa:GivenName>
+      <hr:FamilyName>Esempio</hr:FamilyName>
     </PersonName>
     <Communication>
       <ChannelCode>Email</ChannelCode>
-      <oa:URI>giulia.rossi.test@example.com</oa:URI>
+      <oa:URI>anna.esempio.test@example.com</oa:URI>
     </Communication>
     <Communication>
       <ChannelCode>Social Media</ChannelCode>
       <UseCode>linkedin</UseCode>
-      <oa:URI>https://www.linkedin.com/in/giulia-rossi-test</oa:URI>
+      <oa:URI>https://www.linkedin.com/in/anna-esempio-test</oa:URI>
     </Communication>
     <Communication>
       <ChannelCode>Web</ChannelCode>
-      <oa:URI>https://github.com/giulia-test</oa:URI>
+      <oa:URI>https://example.org/anna-test</oa:URI>
     </Communication>
     <Communication>
       <ChannelCode>Telephone</ChannelCode>
@@ -42,12 +42,20 @@
       <CountryCode>it</CountryCode>
     </Communication>
     <Communication>
+      <ChannelCode>Telephone</ChannelCode>
+      <UseCode>other</UseCode>
+      <OtherTitle>Interno ufficio</OtherTitle>
+      <CountryDialing>39</CountryDialing>
+      <oa:DialNumber>0600000000</oa:DialNumber>
+      <CountryCode>it</CountryCode>
+    </Communication>
+    <Communication>
       <UseCode>home</UseCode>
       <Address type="home">
         <oa:AddressLine>Via di Prova 1</oa:AddressLine>
-        <oa:CityName>Bologna</oa:CityName>
+        <oa:CityName>Cittaprova</oa:CityName>
         <CountryCode>it</CountryCode>
-        <oa:PostalCode>40100</oa:PostalCode>
+        <oa:PostalCode>00000</oa:PostalCode>
       </Address>
     </Communication>
     <NationalityCode>it</NationalityCode>
@@ -59,11 +67,11 @@
     <hr:ExecutiveSummary>&lt;p&gt;&lt;strong&gt;Impiegata amministrativo-contabile&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Sono un'impiegata amministrativo-contabile con 9 anni di esperienza nel settore metalmeccanico. Gestisco fatture attive e passive, riconciliazioni bancarie e scadenzari.&lt;/p&gt;</hr:ExecutiveSummary>
     <EmploymentHistory>
       <EmployerHistory>
-        <hr:OrganizationName>Meccanica Padana Srl</hr:OrganizationName>
+        <hr:OrganizationName>Meccanica Fittizia Srl</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Bologna</oa:CityName>
+              <oa:CityName>Cittaprova</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>
@@ -79,16 +87,16 @@
             <hr:CurrentIndicator>true</hr:CurrentIndicator>
           </eures:EmploymentPeriod>
           <oa:Description>&lt;ul&gt;&lt;li&gt;Registrare la prima nota e le fatture attive e passive.&lt;/li&gt;&lt;li&gt;Riconciliare gli estratti conto bancari ogni mese.&lt;/li&gt;&lt;li&gt;Preparare la documentazione per la chiusura del bilancio.&lt;/li&gt;&lt;/ul&gt;</oa:Description>
-          <City>Bologna</City>
+          <City>Cittaprova</City>
           <Country>it</Country>
         </PositionHistory>
       </EmployerHistory>
       <EmployerHistory>
-        <hr:OrganizationName>Studio Bianchi &amp; Associati</hr:OrganizationName>
+        <hr:OrganizationName>Studio Immaginario &amp; Associati</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Modena</oa:CityName>
+              <oa:CityName>Borgofinto</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>
@@ -107,18 +115,18 @@
             <hr:CurrentIndicator>false</hr:CurrentIndicator>
           </eures:EmploymentPeriod>
           <oa:Description>&lt;ul&gt;&lt;li&gt;Gestire lo scadenzario clienti e fornitori.&lt;/li&gt;&lt;li&gt;Predisporre le liquidazioni IVA trimestrali.&lt;/li&gt;&lt;/ul&gt;</oa:Description>
-          <City>Modena</City>
+          <City>Borgofinto</City>
           <Country>it</Country>
         </PositionHistory>
       </EmployerHistory>
     </EmploymentHistory>
     <EducationHistory>
       <EducationOrganizationAttendance>
-        <hr:OrganizationName>Università di Bologna</hr:OrganizationName>
+        <hr:OrganizationName>Università di Cittaprova</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Bologna</oa:CityName>
+              <oa:CityName>Cittaprova</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>
@@ -142,11 +150,11 @@
         <EducationLevelCode>6</EducationLevelCode>
       </EducationOrganizationAttendance>
       <EducationOrganizationAttendance>
-        <hr:OrganizationName>ITC Rosa Luxemburg</hr:OrganizationName>
+        <hr:OrganizationName>Istituto Tecnico Fittizio</hr:OrganizationName>
         <OrganizationContact>
           <Communication>
             <Address>
-              <oa:CityName>Bologna</oa:CityName>
+              <oa:CityName>Cittaprova</oa:CityName>
               <CountryCode>it</CountryCode>
             </Address>
           </Communication>
@@ -168,7 +176,18 @@
         <hr:LicenseTypeCode>B</hr:LicenseTypeCode>
       </eures:License>
     </eures:Licenses>
-    <Certifications/>
+    <Certifications>
+      <Certification>
+        <hr:CertificationName>Premio di prova per la migliore tesi</hr:CertificationName>
+        <eures:FirstIssuedDate>
+          <hr:FormattedDateTime>2014-12</hr:FormattedDateTime>
+        </eures:FirstIssuedDate>
+        <eures:IssuingAuthority>
+          <oa:Name>Associazione di prova</oa:Name>
+        </eures:IssuingAuthority>
+        <oa:Description>&lt;p&gt;Riconoscimento per la tesi sul controllo di gestione.&lt;/p&gt;</oa:Description>
+      </Certification>
+    </Certifications>
     <PublicationHistory>
       <Publication>
         <hr:FormattedPublicationDescription>&lt;p&gt;Breve articolo sugli indicatori di controllo di gestione per le piccole imprese.&lt;/p&gt;</hr:FormattedPublicationDescription>
@@ -177,7 +196,7 @@
         <DOI>
           <Link>https://example.org/pubblicazioni/controllo-di-gestione</Link>
         </DOI>
-        <Authors>Giulia Rossi</Authors>
+        <Authors>Anna Esempio</Authors>
         <Journal>Rivista di prova di economia aziendale</Journal>
       </Publication>
     </PublicationHistory>
@@ -217,7 +236,7 @@
         </eures:CompetencyDimension>
       </PersonCompetency>
       <PersonCompetency>
-        <CompetencyID schemeName="NORMAL">fra</CompetencyID>
+        <CompetencyID schemeName="NORMAL">fre</CompetencyID>
         <hr:TaxonomyID>language</hr:TaxonomyID>
         <eures:CompetencyDimension>
           <hr:CompetencyDimensionTypeCode>CEF-Understanding-Listening</hr:CompetencyDimensionTypeCode>
@@ -239,10 +258,68 @@
         </eures:CompetencyDimension>
       </PersonCompetency>
     </PersonQualifications>
-    <EmploymentReferences/>
-    <CreativeWorks/>
-    <Projects/>
-    <SocialAndPoliticalActivities/>
+    <EmploymentReferences>
+      <Referee>
+        <eures:PersonName>
+          <oa:GivenName>Luca Inventato</oa:GivenName>
+        </eures:PersonName>
+        <Communication>
+          <ChannelCode>Email</ChannelCode>
+          <oa:URI>luca.inventato.test@example.com</oa:URI>
+        </Communication>
+        <hr:Comment>&lt;p&gt;Precisa e affidabile nelle scadenze.&lt;/p&gt;</hr:Comment>
+        <Role>Titolare dello studio</Role>
+      </Referee>
+    </EmploymentReferences>
+    <CreativeWorks>
+      <CreativeWork>
+        <Title>Mostra fotografica di prova</Title>
+        <Date>
+          <StartDate>
+            <hr:FormattedDateTime>2018-03</hr:FormattedDateTime>
+          </StartDate>
+          <EndDate>
+            <hr:FormattedDateTime>2018-04</hr:FormattedDateTime>
+          </EndDate>
+          <Ongoing>false</Ongoing>
+        </Date>
+        <Description>&lt;p&gt;Fotografie dei portici di Cittaprova.&lt;/p&gt;</Description>
+        <Link>https://example.org/mostra</Link>
+      </CreativeWork>
+    </CreativeWorks>
+    <Projects>
+      <Project>
+        <Title>Passaggio alla fatturazione elettronica</Title>
+        <Date>
+          <StartDate>
+            <hr:FormattedDateTime>2021-01</hr:FormattedDateTime>
+          </StartDate>
+          <EndDate>
+            <hr:FormattedDateTime>2021-06</hr:FormattedDateTime>
+          </EndDate>
+          <Ongoing>false</Ongoing>
+        </Date>
+        <Description>&lt;p&gt;Migrazione dell'archivio fornitori al nuovo flusso digitale.&lt;/p&gt;</Description>
+      </Project>
+    </Projects>
+    <SocialAndPoliticalActivities>
+      <SocialAndPoliticalActivity>
+        <Activity>
+          <Title>Consulta di quartiere</Title>
+          <Date>
+            <StartDate>
+              <hr:FormattedDateTime>2020-01</hr:FormattedDateTime>
+            </StartDate>
+            <EndDate>
+              <hr:FormattedDateTime>2021-12</hr:FormattedDateTime>
+            </EndDate>
+            <Ongoing>false</Ongoing>
+          </Date>
+          <Description>&lt;p&gt;Partecipazione alle riunioni mensili.&lt;/p&gt;</Description>
+        </Activity>
+        <Location>Cittaprova</Location>
+      </SocialAndPoliticalActivity>
+    </SocialAndPoliticalActivities>
     <Skills>
       <PersonCompetency>
         <hr:TaxonomyID>Digital_Skill</hr:TaxonomyID>
@@ -272,10 +349,66 @@
         </PersonCompetency>
       </SkillsGroup>
     </Skills>
-    <NetworksAndMemberships/>
-    <ConferencesAndSeminars/>
-    <VoluntaryWorks/>
-    <CourseCertifications/>
+    <NetworksAndMemberships>
+      <NetworkAndMembership>
+        <Activity>
+          <Title>Associazione contabili di prova</Title>
+          <Date>
+            <StartDate>
+              <hr:FormattedDateTime>2019-01</hr:FormattedDateTime>
+            </StartDate>
+            <Ongoing>true</Ongoing>
+          </Date>
+        </Activity>
+        <Location>Cittaprova</Location>
+      </NetworkAndMembership>
+    </NetworksAndMemberships>
+    <ConferencesAndSeminars>
+      <ConferenceAndSeminar>
+        <Title>Seminario di prova sulla fiscalità delle PMI</Title>
+        <Date>
+          <StartDate>
+            <hr:FormattedDateTime>2022-05-10</hr:FormattedDateTime>
+          </StartDate>
+          <Ongoing>false</Ongoing>
+        </Date>
+        <Location>Cittaprova</Location>
+        <Description>&lt;p&gt;Partecipazione al seminario di aggiornamento.&lt;/p&gt;</Description>
+      </ConferenceAndSeminar>
+    </ConferencesAndSeminars>
+    <VoluntaryWorks>
+      <VoluntaryWork>
+        <Title>Banco alimentare</Title>
+        <Date>
+          <StartDate>
+            <hr:FormattedDateTime>2016-09</hr:FormattedDateTime>
+          </StartDate>
+          <EndDate>
+            <hr:FormattedDateTime>2017-06</hr:FormattedDateTime>
+          </EndDate>
+          <Ongoing>false</Ongoing>
+        </Date>
+        <Location>Borgofinto</Location>
+        <Description>&lt;p&gt;Turni del sabato in magazzino.&lt;/p&gt;</Description>
+      </VoluntaryWork>
+    </VoluntaryWorks>
+    <CourseCertifications>
+      <CourseCertification>
+        <Title>Corso di contabilità avanzata</Title>
+        <IssuingOrganisation>Ente di formazione di prova</IssuingOrganisation>
+        <eures:FirstIssuedDate>
+          <hr:FormattedDateTime>2020-11</hr:FormattedDateTime>
+        </eures:FirstIssuedDate>
+        <ModeOfLearning>workBased</ModeOfLearning>
+        <oa:Description>&lt;p&gt;Bilancio e fiscalità.&lt;/p&gt;</oa:Description>
+      </CourseCertification>
+    </CourseCertifications>
+    <HobbiesAndInterests>
+      <HobbyOrInterest>
+        <Title>Fotografia</Title>
+        <Description>&lt;p&gt;Paesaggi e architettura.&lt;/p&gt;</Description>
+      </HobbyOrInterest>
+    </HobbiesAndInterests>
     <Others>
       <Title>Competenze personali</Title>
       <Other>
@@ -301,7 +434,7 @@
       <Title>Ulteriori informazioni</Title>
       <Other>
         <Title>Ulteriori informazioni</Title>
-        <Description>&lt;p&gt;Disponibile a trasferte in Emilia-Romagna.&lt;/p&gt;</Description>
+        <Description>&lt;p&gt;Disponibile a trasferte nella regione di prova.&lt;/p&gt;</Description>
       </Other>
     </Others>
   </CandidateProfile>
@@ -330,6 +463,36 @@
         </Section>
         <Section>
           <Title>publication</Title>
+        </Section>
+        <Section>
+          <Title>conference-seminar</Title>
+        </Section>
+        <Section>
+          <Title>projects</Title>
+        </Section>
+        <Section>
+          <Title>honour-award</Title>
+        </Section>
+        <Section>
+          <Title>volunteering</Title>
+        </Section>
+        <Section>
+          <Title>social-or-political-activity</Title>
+        </Section>
+        <Section>
+          <Title>creative-works</Title>
+        </Section>
+        <Section>
+          <Title>recommendation</Title>
+        </Section>
+        <Section>
+          <Title>hobbies-interests</Title>
+        </Section>
+        <Section>
+          <Title>certifications</Title>
+        </Section>
+        <Section>
+          <Title>membership</Title>
         </Section>
       </SectionsOrder>
     </Design>

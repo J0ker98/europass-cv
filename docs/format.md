@@ -21,7 +21,8 @@ keeps it as rich text.
 
 **Dates.** `hr:FormattedDateTime` and `hr:BirthDate` take `YYYY`, `YYYY-MM` or
 `YYYY-MM-DD`; the importer keeps the precision (`dateType` YEAR, MONTH or DAY).
-An impossible day rejects the whole file.
+An impossible day rejects the whole file. `hr:BirthDate` may also be empty
+(`<hr:BirthDate/>`): no date of birth.
 
 **Order.** Real exports disagree on child order inside several elements (for
 instance `Communication`); the importer does not care. The XSD in this
@@ -56,17 +57,18 @@ hr:PrecedenceCode       1
 | --- | --- | --- |
 | `PersonName/oa:GivenName`, `PersonName/hr:FamilyName` | First name, last name | Required: without `PersonName` the importer rejects the file |
 | `Communication` (Email) | E-mail | `ChannelCode` Email, `oa:URI` |
-| `Communication` (Telephone) | Phone | `ChannelCode` Telephone, `UseCode` home/work/mobile/other, `CountryDialing` (digits, no +), `oa:DialNumber`, `CountryCode`. **`CountryDialing` is mandatory.** An unknown prefix gives "Should be valid prefix" |
+| `Communication` (Telephone) | Phone | `ChannelCode` Telephone, `UseCode` home/work/mobile/other, `CountryDialing` (digits, no +), `oa:DialNumber`, `CountryCode`. **`CountryDialing` is mandatory.** An unknown prefix gives "Should be valid prefix". With `UseCode` other, `OtherTitle` is the person's own label (`customPhoneNumberType`) |
 | `Communication` (Social Media) | Social media | `ChannelCode` Social Media, `UseCode` one of the codified types, `oa:URI` |
+| `Communication` (Instant messenger) | Instant messaging | `ChannelCode` InstantMessage, `UseCode` the service (skype...), `oa:URI` the account |
 | `Communication` (Web) | Website | `ChannelCode` Web, `oa:URI` absolute URL |
-| `Communication` (Address) | Address | `UseCode` home, `Address type="home"` with `oa:AddressLine`, `oa:CityName`, `CountryCode`, `oa:PostalCode` |
+| `Communication` (Address) | Address | `UseCode` home/work/other, `Address type` with the same value, holding `oa:AddressLine`, `oa:CityName`, `CountryCode`, `oa:PostalCode`. With other, `OtherTitle` (next to `UseCode`) is the label (`addressName`) |
 | `NationalityCode` | Nationality | ISO 3166-1 alpha-2, lower case |
-| `hr:BirthDate` | Date of birth | `YYYY-MM-DD`, `YYYY-MM` or `YYYY` |
+| `hr:BirthDate` | Date of birth | `YYYY-MM-DD`, `YYYY-MM`, `YYYY` or empty |
 | `GenderCode` | Sex | male, female, other, do_not_indicate |
 | `PrimaryLanguageCode @name` | Mother tongue(s) | Repeatable. `name="NORMAL"` with an ISO 639-2 code, or `name="FREE_TEXT"` with a label |
 
-Not importable (tried, no element fills them): the personal title or motto
-(`personalMottoLine`), instant messengers, legal documents.
+Not importable (no element fills them): the personal title or motto
+(`personalMottoLine`), legal documents.
 
 ## `CandidateProfile`
 
@@ -80,15 +82,17 @@ language is flagged.
 | `EmploymentHistory/EmployerHistory` | Work experience | One `EmployerHistory` per position (see below) |
 | `EducationHistory/EducationOrganizationAttendance` | Education and training | See below |
 | `eures:Licenses/eures:License/hr:LicenseTypeCode` | Driving licence | One `eures:License` per category |
-| `Certifications` | Certifications | Only observed empty; `Certification` children are ignored |
+| `Certifications/Certification` | Honours and awards | See below |
 | `PublicationHistory/Publication` | Publications | See below |
 | `PersonQualifications/PersonCompetency` | Language skills | See below |
-| `EmploymentReferences` | Recommendations | Only observed empty |
+| `EmploymentReferences/Referee` | Recommendations | See below |
 | `eures:Attachment` | Profile picture | `oa:EmbeddedData` (base64 of a `data:image/...;base64,...` URI), `oa:FileType` photo, `hr:Instructions` ProfilePicture |
-| `CreativeWorks`, `Projects`, `SocialAndPoliticalActivities`, `NetworksAndMemberships`, `ConferencesAndSeminars`, `VoluntaryWorks`, `CourseCertifications` | Other sections | Only observed empty |
+| `Projects/Project` | Projects | See below |
+| `ConferencesAndSeminars/ConferenceAndSeminar` | Conferences and seminars | See below |
+| `VoluntaryWorks`, `NetworksAndMemberships`, `SocialAndPoliticalActivities`, `CreativeWorks`, `HobbiesAndInterests`, `CourseCertifications` | Volunteering, networks and memberships, social and political activities, creative works, hobbies and interests, certifications | See below |
 | `Skills` | Digital skills | See below |
 | `Others` | Custom sections | See below |
-| `CommunicationAndInterpersonalSkills`, `OrganisationalSkills`, `DigitalSkills` | (legacy) | Written by older editor versions; ignored today |
+| `CommunicationAndInterpersonalSkills`, `OrganisationalSkills`, `ManagementAndLeadershipSkills`, `DigitalSkills` | (legacy) | Written by older editor versions and still imported (see below) |
 
 ### Work experience
 
@@ -184,6 +188,82 @@ Publication
   Authors, Journal, Publisher, Volume
 ```
 
+### Honours and awards, projects, conferences
+
+```
+Certifications/Certification*             section honour-award (honoursAwards)
+  hr:CertificationName                    title
+  eures:FirstIssuedDate/hr:FormattedDateTime
+  eures:IssuingAuthority/oa:Name          awarding institution
+  oa:Description                          escaped HTML
+Projects/Project*                         section projects
+  Title
+  Date                                    optional: StartDate/hr:FormattedDateTime, EndDate/hr:FormattedDateTime, Ongoing
+  Description                             escaped HTML
+  Link
+ConferencesAndSeminars/ConferenceAndSeminar*   section conference-seminar
+  Title
+  Date                                    optional: StartDate/hr:FormattedDateTime, EndDate/hr:FormattedDateTime, Ongoing
+  Location
+  Description                             escaped HTML
+```
+
+A conference imported with a start date and `Ongoing` true is not shown as
+ongoing.
+
+List the section name in `SectionsOrder`, as for the other sections.
+
+### Other sections
+
+```
+VoluntaryWorks/VoluntaryWork*                  section volunteering
+  Title
+  Date                                         StartDate/hr:FormattedDateTime, EndDate/hr:FormattedDateTime, Ongoing
+  Location
+  Description                                  escaped HTML
+  Link
+NetworksAndMemberships/NetworkAndMembership*   section membership
+SocialAndPoliticalActivities/SocialAndPoliticalActivity*   section social-or-political-activity
+  Activity                                     Title, Date (StartDate, EndDate, Ongoing), Description, Link
+  Location                                     sibling of Activity
+CreativeWorks/CreativeWork*                    section creative-works
+  Title
+  Date                                         StartDate, EndDate, Ongoing
+  Description
+  Link
+HobbiesAndInterests/HobbyOrInterest*           section hobbies-interests
+  Title, Description, Link
+CourseCertifications/CourseCertification*      section certifications
+  Title
+  IssuingOrganisation
+  eures:FirstIssuedDate/hr:FormattedDateTime
+  ModeOfLearning                               e.g. workBased
+  oa:Description                               escaped HTML
+  Link
+EmploymentReferences/Referee*                  section recommendation
+  eures:PersonName/oa:GivenName                the whole name
+  Communication*                               Email; Telephone without UseCode
+  hr:Comment                                   escaped HTML
+  Role
+  Link
+```
+
+### Legacy skill containers
+
+```
+CommunicationAndInterpersonalSkills/CommunicationAndInterpersonalSkill*   Title, Description
+OrganisationalSkills/OrganisationalSkill*                                 Title, Description
+ManagementAndLeadershipSkills/ManagementAndLeadershipSkill*               Title, Description
+DigitalSkills/DigitalSkillsGroup*                                         Title, DigitalSkill*
+```
+
+The importer turns each of the first three into a custom section, with a title
+that it supplies in the CV language. `DigitalSkills` becomes digital skill
+groups when there is no `Skills` element; next to `Skills` it is ignored. The editor exports none of
+these containers: it writes the first three as `Others` (listed in
+`SectionsOrder` with `Custom` true) and `DigitalSkills` as `Skills/SkillsGroup`.
+Do not write them in new documents.
+
 ## `RenderingInformation`
 
 ```
@@ -204,7 +284,9 @@ ClosingStatement                   optional, after Design
 ```
 
 `ClosingStatement` becomes `template.closingStatement` in the importer's
-response. It is a sibling of `Design`, and the XSD requires it to come after.
+response, but the editor does not load it on import: it has to be typed in the
+editor, which then exports it. It is a sibling of `Design`, and the XSD requires
+it to come after.
 
 `SectionsOrder` becomes `profile.preference.profileStructure`, and the editor
 displays exactly the listed sections that have content (plus personal
@@ -214,9 +296,10 @@ personal information is hidden.
 ## PDF embedding
 
 The editor's PDFs carry the document as an embedded file named
-`attachment.xml`, `/Subtype /text/xml`, with `/Desc`, `/UF` and an `/AF`
-array on the catalog (produced with pdf-lib). The importer accepts such PDFs
-exactly like the bare XML. `application/xml` as subtype also works.
+`attachment.xml`, with `/Desc`, `/UF` and an `/AF` array on the catalog
+(produced with pdf-lib). The stream may be uncompressed and without
+`/Subtype`. The importer accepts such PDFs exactly like the bare XML; when
+producing one, `/Subtype` `text/xml` or `application/xml` both work.
 
 ## Importer responses worth knowing
 
