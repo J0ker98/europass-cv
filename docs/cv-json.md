@@ -30,7 +30,7 @@ optional except `person.givenName` and `person.familyName`. See
       "employer": "Meccanica Padana Srl",
       "city": "Bologna", "country": "it",
       "sector": "C",                    // NACE section letter, optional
-      "department": "Administration",   // department within the employer, optional
+      "department": "Administration",   // department within the employer, optional, max 99 characters
       "start": "2019-09", "end": null, "current": true,
       "activities": ["Bookkeeping.", "Bank reconciliations."],   // or "description": "<ul><li>...</li></ul>"
       "website": "https://example.org"  // organisation website, optional
@@ -74,5 +74,5 @@ optional except `person.givenName` and `person.familyName`. See
 Values outside the codified lists (social media types, telephone types,
 driving licence categories, NACE letters, CEFR levels, EQF levels) produce a
 warning on stderr: the file still imports, but the editor flags the field.
-Impossible dates and blank custom entry titles are errors, because the
-importer rejects or flags them.
+Impossible dates, blank custom entry titles and departments over 99 characters
+are errors, because the importer rejects or flags them.

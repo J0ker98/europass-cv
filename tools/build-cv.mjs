@@ -132,6 +132,8 @@ function work(cv) {
     const start = date(w.start, `workExperience[${i}].start`);
     const end = w.current ? null : date(w.end, `workExperience[${i}].end`);
     const current = w.current === true || (!end && w.current !== false && !w.end);
+    const departmentLength = [...String(w.department ?? "")].length;
+    if (departmentLength > 99) throw new Error(`workExperience[${i}].department: ${departmentLength} characters, the importer allows 99`);
     return el("EmployerHistory",
       el("hr:OrganizationName", w.employer ?? ""),
       orgContact(w),

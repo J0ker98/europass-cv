@@ -64,6 +64,8 @@ relative paths below the current directory.
   importer keeps only the last `Other` of an `Others` and merges same-titled
   `Others`. Every `Other` needs a non-blank `Title`.
 - Digital skills (`Skills/PersonCompetency/hr:CompetencyName`) must be distinct.
+- `EmployerHistory/Department` is at most 99 characters; a longer value is a
+  field error.
 - Long texts are HTML escaped inside the text node (`&lt;p&gt;...&lt;/p&gt;`).
 - `CandidateProfile` needs `languageCode`; `PersonName` is mandatory.
 - The old SkillsPassport v3 XML (namespace `europass.cedefop.europa.eu`) is

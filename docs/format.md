@@ -98,7 +98,7 @@ EmployerHistory
   OrganizationContact/Communication/Address  oa:CityName, CountryCode  (also Web/Email channels: organisation website, contact e-mail)
   hr:IndustryCode                            NACE section letter (organisationBusinessSector)
   Link                                       organisation link (observed in exports)
-  Department                                 department (organisationDepartment); child of EmployerHistory, not of PositionHistory
+  Department                                 department (organisationDepartment); child of EmployerHistory, not of PositionHistory; at most 99 characters
   PositionHistory
     PositionTitle @typeCode="FREETEXT"       occupation label
     eures:EmploymentPeriod
