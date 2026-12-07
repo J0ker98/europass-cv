@@ -15,7 +15,7 @@ SKILL.md     agent skill: how to create or edit a Europass CV with the tools bel
 schema/      XSD for the four namespaces (europass.eu/1.0, hr-xml.org/3, oagis/9, europass_eures.eu/1.0)
 docs/        element-by-element reference, codification lists, JSON input, how it was derived
 examples/    fictional CVs: minimal.xml, full.xml, cv.json
-tools/       build-cv.mjs, extract-xml.mjs, check-import.mjs, validate.sh
+tools/       build-cv.mjs, extract-xml.mjs, check-import.mjs, validate.sh, podman.sh
 ```
 
 ## Background
@@ -58,6 +58,22 @@ Extract the XML from a PDF exported by the editor, to edit it:
 ```bash
 node tools/extract-xml.mjs my-europass.pdf > cv.xml
 ```
+
+### With podman instead
+
+Without Node or `xmllint`, `tools/podman.sh` runs the same tools in a
+throwaway container (`podman run --rm`, image `node:20-alpine`):
+
+```bash
+bash tools/podman.sh build examples/cv.json > cv.xml
+bash tools/podman.sh validate cv.xml
+bash tools/podman.sh check cv.xml               # sends the file to a European Commission server
+bash tools/podman.sh extract my-europass.pdf > cv.xml
+```
+
+The current directory is mounted read-only, so input files must be relative
+paths below it. `validate` needs network access, because it installs `xmllint`
+in the container on each run.
 
 ## Import rules the schema cannot express
 

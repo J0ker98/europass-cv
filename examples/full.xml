@@ -69,6 +69,7 @@
           </Communication>
         </OrganizationContact>
         <hr:IndustryCode>C</hr:IndustryCode>
+        <Department>Amministrazione e finanza</Department>
         <PositionHistory>
           <PositionTitle typeCode="FREETEXT">Impiegata amministrativo-contabile</PositionTitle>
           <eures:EmploymentPeriod>
@@ -92,6 +93,8 @@
             </Address>
           </Communication>
         </OrganizationContact>
+        <hr:IndustryCode>M</hr:IndustryCode>
+        <Department>Contabilità clienti e fornitori</Department>
         <PositionHistory>
           <PositionTitle typeCode="FREETEXT">Addetta alla contabilità</PositionTitle>
           <eures:EmploymentPeriod>
@@ -166,7 +169,18 @@
       </eures:License>
     </eures:Licenses>
     <Certifications/>
-    <PublicationHistory/>
+    <PublicationHistory>
+      <Publication>
+        <hr:FormattedPublicationDescription>&lt;p&gt;Breve articolo sugli indicatori di controllo di gestione per le piccole imprese.&lt;/p&gt;</hr:FormattedPublicationDescription>
+        <Title>Il controllo di gestione nelle PMI: un caso di studio</Title>
+        <Year>2015</Year>
+        <DOI>
+          <Link>https://example.org/pubblicazioni/controllo-di-gestione</Link>
+        </DOI>
+        <Authors>Giulia Rossi</Authors>
+        <Journal>Rivista di prova di economia aziendale</Journal>
+      </Publication>
+    </PublicationHistory>
     <PersonQualifications>
       <PersonCompetency>
         <CompetencyID schemeName="NORMAL">eng</CompetencyID>
@@ -246,6 +260,17 @@
         <hr:TaxonomyID>Digital_Skill</hr:TaxonomyID>
         <hr:CompetencyName>Posta elettronica e PEC</hr:CompetencyName>
       </PersonCompetency>
+      <SkillsGroup>
+        <Title>Fatturazione e documenti</Title>
+        <PersonCompetency>
+          <hr:TaxonomyID>Digital_Skill</hr:TaxonomyID>
+          <hr:CompetencyName>Fatturazione elettronica</hr:CompetencyName>
+        </PersonCompetency>
+        <PersonCompetency>
+          <hr:TaxonomyID>Digital_Skill</hr:TaxonomyID>
+          <hr:CompetencyName>Archiviazione digitale</hr:CompetencyName>
+        </PersonCompetency>
+      </SkillsGroup>
     </Skills>
     <NetworksAndMemberships/>
     <ConferencesAndSeminars/>
@@ -303,7 +328,17 @@
         <Section>
           <Title>driving-licence</Title>
         </Section>
+        <Section>
+          <Title>publication</Title>
+        </Section>
       </SectionsOrder>
     </Design>
+    <ClosingStatement>
+      <Statement>Autorizzo il trattamento dei miei dati personali ai fini della selezione del personale, ai sensi del Regolamento (UE) 2016/679.</Statement>
+      <Place>Comune</Place>
+      <Date>
+        <hr:FormattedDateTime>2026-09-15</hr:FormattedDateTime>
+      </Date>
+    </ClosingStatement>
   </RenderingInformation>
 </Candidate>

@@ -35,6 +35,10 @@ and a checker that asks the real importer what it understood.
    `attachment.xml` with MIME type `text/xml`; the importer reads such PDFs
    exactly like the bare XML.
 
+Without Node or `xmllint`, run the same tools in a throwaway podman container:
+`bash tools/podman.sh build|validate|check|extract <args>`. Input files must be
+relative paths below the current directory.
+
 ## Workflow: edit an existing Europass CV
 
 1. Get the XML: from a PDF exported by the editor,
@@ -74,6 +78,7 @@ and a checker that asks the real importer what it understood.
 | Nationality, birth date, sex, mother tongue | `NationalityCode`, `hr:BirthDate`, `GenderCode`, `PrimaryLanguageCode` |
 | About me | `CandidateProfile/hr:ExecutiveSummary` |
 | Work experience | `EmploymentHistory/EmployerHistory/PositionHistory` |
+| Department | `EmploymentHistory/EmployerHistory/Department` |
 | Education | `EducationHistory/EducationOrganizationAttendance` (`EducationLevelCode` = EQF, sibling of `EducationDegree`) |
 | Languages | `PersonQualifications/PersonCompetency` with `eures:CompetencyDimension` per CEFR skill |
 | Digital skills | `Skills/PersonCompetency` (`hr:TaxonomyID` Digital_Skill) |
@@ -81,6 +86,7 @@ and a checker that asks the real importer what it understood.
 | Publications | `PublicationHistory/Publication` |
 | Anything else (soft skills, certifications, hobbies...) | `Others` custom sections |
 | Profile picture | `eures:Attachment` (base64 data URI, base64 encoded again) |
+| Closing statement, place and date | `RenderingInformation/ClosingStatement` (after `Design`) |
 
 Not importable: a personal headline or motto (put it as the first bold line
 of the summary), instant messengers, legal documents, a separate
@@ -97,6 +103,7 @@ certifications section.
 - `examples/`: `minimal.xml`, `full.xml`, `cv.json`, all fictional.
 - `tools/build-cv.mjs`, `tools/extract-xml.mjs`, `tools/check-import.mjs`,
   `tools/validate.sh`.
+- `tools/podman.sh`: the four tools above in a throwaway container.
 
 ## Privacy
 

@@ -98,6 +98,7 @@ EmployerHistory
   OrganizationContact/Communication/Address  oa:CityName, CountryCode  (also Web/Email channels: organisation website, contact e-mail)
   hr:IndustryCode                            NACE section letter (organisationBusinessSector)
   Link                                       organisation link (observed in exports)
+  Department                                 department (organisationDepartment); child of EmployerHistory, not of PositionHistory
   PositionHistory
     PositionTitle @typeCode="FREETEXT"       occupation label
     eures:EmploymentPeriod
@@ -196,7 +197,14 @@ Design
     Section
       Title       section name (see codifications.md)
       Custom      true for a custom section (observed in some exports)
+ClosingStatement                   optional, after Design
+  Statement                        closing text, e.g. a consent to data processing
+  Place                            place of signing
+  Date/hr:FormattedDateTime        date of signing
 ```
+
+`ClosingStatement` becomes `template.closingStatement` in the importer's
+response. It is a sibling of `Design`, and the XSD requires it to come after.
 
 `SectionsOrder` becomes `profile.preference.profileStructure`, and the editor
 displays exactly the listed sections that have content (plus personal

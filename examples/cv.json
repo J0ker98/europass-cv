@@ -21,6 +21,7 @@
       "city": "Bologna",
       "country": "it",
       "sector": "C",
+      "department": "Administration and Finance",
       "start": "2019-09",
       "current": true,
       "activities": ["Bookkeeping and invoice processing.", "Monthly bank reconciliations.", "Year-end closing documentation."]
@@ -31,6 +32,7 @@
       "city": "Modena",
       "country": "it",
       "sector": "M",
+      "department": "Bookkeeping",
       "start": "2015-03",
       "end": "2019-08",
       "activities": ["Supplier and customer ledgers.", "Quarterly VAT returns."]
@@ -61,16 +63,38 @@
     { "code": "eng", "listening": "B2", "reading": "B2", "spokenInteraction": "B1", "spokenProduction": "B1", "writing": "B2" },
     { "code": "fra", "listening": "A2", "reading": "A2", "writing": "A2" }
   ],
-  "digitalSkills": ["Excel (pivot tables, lookups)", "SAP FI", "TeamSystem", "E-mail and certified e-mail"],
+  "digitalSkills": [
+    "Excel (pivot tables, lookups)",
+    "SAP FI",
+    "TeamSystem",
+    "E-mail and certified e-mail",
+    { "title": "Invoicing and documents", "skills": ["Electronic invoicing", "Digital archiving"] }
+  ],
   "drivingLicences": ["B"],
+  "publications": [
+    {
+      "title": "Management control in SMEs: a case study",
+      "year": 2015,
+      "description": "Short article on management control indicators for small businesses.",
+      "doi": "https://example.org/publications/management-control",
+      "authors": "Giulia Rossi",
+      "journal": "Sample journal of business administration"
+    }
+  ],
   "customSections": [
     {
       "title": "Personal skills",
       "entries": [
+        { "title": "Professional skills", "description": "Bookkeeping, bank reconciliations, payment schedules, VAT returns, year-end closing." },
         { "title": "Communication", "description": "Daily contact with suppliers and the accountant; I explain figures to non-specialists." },
         { "title": "Organisation", "description": "Payment schedule of 120 suppliers kept without a late payment for three years." }
       ]
     },
     { "title": "Additional information", "entries": [{ "title": "Mobility", "description": "Available to travel within Emilia-Romagna." }] }
-  ]
+  ],
+  "closingStatement": {
+    "statement": "I authorise the processing of my personal data for recruitment purposes, in accordance with Regulation (EU) 2016/679.",
+    "place": "Comune",
+    "date": "2026-09-15"
+  }
 }

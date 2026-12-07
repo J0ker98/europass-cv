@@ -234,6 +234,7 @@
       <xs:element ref="hr:IndustryCode"/>
       <xs:element name="Link" type="xs:string"/>
       <xs:element name="PositionHistory" type="PositionHistoryType"/>
+      <xs:element name="Department" type="xs:string"/>
     </xs:choice>
   </xs:complexType>
 
@@ -485,6 +486,21 @@
               </xs:complexType>
             </xs:element>
           </xs:choice>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ClosingStatement" minOccurs="0">
+        <xs:complexType>
+          <xs:all>
+            <xs:element name="Statement" type="xs:string" minOccurs="0"/>
+            <xs:element name="Place" type="xs:string" minOccurs="0"/>
+            <xs:element name="Date" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element ref="hr:FormattedDateTime"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:all>
         </xs:complexType>
       </xs:element>
     </xs:sequence>

@@ -136,6 +136,7 @@ function work(cv) {
       el("hr:OrganizationName", w.employer ?? ""),
       orgContact(w),
       w.sector && el("hr:IndustryCode", w.sector),
+      w.department && el("Department", w.department),
       el("PositionHistory",
         el("PositionTitle", { typeCode: "FREETEXT" }, w.title ?? ""),
         el("eures:EmploymentPeriod", start && dated("eures:StartDate", start), end && dated("eures:EndDate", end), el("hr:CurrentIndicator", current ? "true" : "false")),
@@ -241,6 +242,17 @@ function sectionsOrder(cv) {
   return (cv.sectionsOrder ?? s);
 }
 
+function closingStatement(cv) {
+  const c = cv.closingStatement ?? {};
+  const when = date(c.date, "closingStatement.date");
+  if (!c.statement && !c.place && !when) return null;
+  return el("ClosingStatement",
+    c.statement && el("Statement", c.statement),
+    c.place && el("Place", c.place),
+    when && dated("Date", when),
+  );
+}
+
 export function buildCandidate(cv) {
   const scheme = cv.schemeId ?? "europass-cv";
   const lang = cv.language ?? "en";
@@ -271,11 +283,14 @@ export function buildCandidate(cv) {
       el("NetworksAndMemberships"), el("ConferencesAndSeminars"), el("VoluntaryWorks"), el("CourseCertifications"),
       custom(cv),
     ),
-    el("RenderingInformation", el("Design",
-      el("Template", t.name ?? "Template1"), el("Color", t.color ?? "Default"), el("FontSize", t.fontSize ?? "Medium"),
-      el("Logo", t.logo ?? "FirstPage"), el("PageNumbers", t.pageNumbers === false ? "false" : "true"),
-      el("SectionsOrder", sectionsOrder(cv).map((s) => el("Section", el("Title", s)))),
-    )),
+    el("RenderingInformation",
+      el("Design",
+        el("Template", t.name ?? "Template1"), el("Color", t.color ?? "Default"), el("FontSize", t.fontSize ?? "Medium"),
+        el("Logo", t.logo ?? "FirstPage"), el("PageNumbers", t.pageNumbers === false ? "false" : "true"),
+        el("SectionsOrder", sectionsOrder(cv).map((s) => el("Section", el("Title", s)))),
+      ),
+      closingStatement(cv),
+    ),
   );
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` + write(doc);
 }

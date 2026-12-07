@@ -30,6 +30,7 @@ optional except `person.givenName` and `person.familyName`. See
       "employer": "Meccanica Padana Srl",
       "city": "Bologna", "country": "it",
       "sector": "C",                    // NACE section letter, optional
+      "department": "Administration",   // department within the employer, optional
       "start": "2019-09", "end": null, "current": true,
       "activities": ["Bookkeeping.", "Bank reconciliations."],   // or "description": "<ul><li>...</li></ul>"
       "website": "https://example.org"  // organisation website, optional
@@ -61,7 +62,12 @@ optional except `person.givenName` and `person.familyName`. See
       "entries": [{ "title": "Communication", "description": "...", "start": "2020", "end": "2021", "links": [] }] }
   ],
   "sectionsOrder": ["work-experience", "education-training"],   // optional; derived from content when omitted
-  "template": { "name": "Template1", "color": "Default", "fontSize": "Medium", "logo": "FirstPage", "pageNumbers": true }
+  "template": { "name": "Template1", "color": "Default", "fontSize": "Medium", "logo": "FirstPage", "pageNumbers": true },
+  "closingStatement": {                 // optional, each field optional
+    "statement": "I authorise the processing of my personal data.",   // plain text
+    "place": "Comune",
+    "date": "2026-09-15"                // YYYY, YYYY-MM or YYYY-MM-DD
+  }
 }
 ```
 
